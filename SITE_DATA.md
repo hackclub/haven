@@ -547,11 +547,11 @@ parent guide link and a way to contact you.
 
 ### `sponsors` - logos
 
-Empty by default, and **the whole section disappears when there are none**, so
-add it only once you have sponsors. Each is
-`{ "name": ..., "image": ..., "href": ... }`. They are laid out three per row,
-so three, six or nine look tidiest. Logos with a transparent background sit best
-on the illustration.
+Each is `{ "name": ..., "image": ..., "href": ... }`. Haven's own sponsors
+(currently CraftPix) are added after yours on every page, so you don't need to
+list them; if you do, your entry is replaced with Haven's. They are laid out
+three per row, so two, five or eight of your own look tidiest. Logos with a
+transparent background sit best on the illustration.
 
 ### `faq` - the questions
 
