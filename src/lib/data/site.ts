@@ -8,6 +8,7 @@ import {
   faqs,
   footerBody,
   footerLinks,
+  globalSponsors,
   heroCopy,
   meta,
   navLinks,
@@ -84,9 +85,9 @@ function defined<T extends object>(value: T | undefined): Partial<T> {
  * Merge one city's stored copy over the defaults, section by section, so a page
  * that overrides a single heading keeps the rest of the site's writing and art.
  *
- * Anything absent falls back; the event's own name is the title, and its
- * sponsors and schedule stay empty (those sections hide themselves) until the
- * organizers fill them in.
+ * Anything absent falls back; the event's own name is the title, its schedule
+ * stays empty (the section hides itself) until the organizers fill it in, and
+ * its sponsors are just Haven's own until they add theirs.
  */
 export function resolveSiteData(
   data: SiteDataInput = {},
@@ -152,9 +153,21 @@ export function resolveSiteData(
     },
     sponsors: {
       // A city's sponsors are its own, so the home page's stand-ins are not a
-      // default here — an empty list hides the section.
+      // default here. Haven-wide sponsors follow them on every page.
       heading: data.sponsors?.heading ?? sponsorsHeading,
-      items: data.sponsors?.items ?? [],
+      items: [
+        ...(data.sponsors?.items ?? []).filter(
+          (item) =>
+            !globalSponsors.some(
+              ({ match }) => match.test(item.name) || match.test(item.href),
+            ),
+        ),
+        ...globalSponsors.map(({ name, image, href }) => ({
+          name,
+          image,
+          href,
+        })),
+      ],
     },
     faq: {
       heading: data.faq?.heading ?? base.faq.heading,

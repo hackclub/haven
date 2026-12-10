@@ -355,6 +355,21 @@ export const supporters: Sponsor[] = [
 
 export const sponsorsHeading = "Our sponsors";
 
+/**
+ * Sponsors of Haven as a whole, shown on every city page after the city's own.
+ * `match` finds a city's own entry for the same sponsor, which is dropped in
+ * favour of this one so the logo is not shown twice.
+ */
+export const globalSponsors: (Sponsor & { match: RegExp })[] = [
+  {
+    name: "CraftPix",
+    href: "https://craftpix.net/",
+    image:
+      "https://cdn.hackclub.com/01a255de-f938-728e-8d18-1f0db21d074a/craftpix.png",
+    match: /craftpix/i,
+  },
+];
+
 const HAVEN_GUIDE_LINK =
   "https://docs.google.com/document/d/1NKjI_6sksQOKyrdeE1wEJZYSWEvix8LB74sIF2vokoI/edit?usp=sharing";
 const HAVEN_EMAIL = "mailto:haven@hackclub.com";
