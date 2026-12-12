@@ -41,6 +41,22 @@ Review the generated SQL before applying it to the production database.
 
 ## Manual organizer approval
 
+To review the queue before approving, run:
+
+```sql
+SELECT
+  id,
+  "participantName",
+  "projectName",
+  "itchProjectUrl",
+  status
+FROM certificates
+WHERE status = 'pending';
+```
+
+The email column is encrypted at rest, so do not expect its value to be readable in a raw SQL query.
+
+
 Review the project first. Then run the following query in the authorized PostgreSQL admin tool, replacing the UUID with the row's actual `id`:
 
 ```sql
