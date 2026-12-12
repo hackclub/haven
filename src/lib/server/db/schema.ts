@@ -205,8 +205,9 @@ export const certificatesTable = pgTable(
     projectName: text().notNull(),
     itchProjectUrl: text().notNull(),
     eventSlug: text().notNull().default("jakarta"),
-    status: text({ enum: ["issued", "revoked"] }).notNull().default("issued"),
-    issuedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    status: text({ enum: ["pending", "approved", "revoked"] }).notNull().default("pending"),
+    /** Set by an organizer when approving the submission in the database. */
+    issuedAt: timestamp({ withTimezone: true }),
     emailSentAt: timestamp({ withTimezone: true }),
   },
   (table) => [
