@@ -63,6 +63,9 @@ export const POST: RequestHandler = async ({ request }) => {
   if (!participantName || !participantEmail || !projectName || !itchProjectUrl) {
     return json({ error: "One or more required certificate fields are missing" }, { status: 400 });
   }
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(participantEmail)) {
+    return json({ error: "Email address is invalid" }, { status: 400 });
+  }
 
   let parsedProjectUrl: URL;
   try {
@@ -87,15 +90,23 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({ accepted: true, duplicate: true });
   }
 
-  await db.insert(certificatesTable).values({
-    submissionId,
-    participantName,
-    participantEmail,
-    projectName,
-    itchProjectUrl: parsedProjectUrl.toString(),
-    eventSlug: "jakarta",
-    status: "pending",
-  });
+  try {
+    await db.insert(certificatesTable).values({
+      submissionId,
+      participantName,
+      participantEmail,
+      projectName,
+      itchProjectUrl: parsedProjectUrl.toString(),
+      eventSlug: "jakarta",
+      status: "pending",
+    });
+  } catch (cause) {
+    // The unique submissionId index is the final guard against concurrent retries.
+    if (cause && typeof cause === "object" && "code" in cause && cause.code === "23505") {
+      return json({ accepted: true, duplicate: true });
+    }
+    throw cause;
+  }
 
   return json({ accepted: true, status: "pending" }, { status: 202 });
 };
