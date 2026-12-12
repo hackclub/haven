@@ -202,6 +202,8 @@ export const certificatesTable = pgTable(
     submissionId: text().notNull(),
     participantName: text().notNull(),
     participantEmail: encryptedText().notNull(),
+    projectName: text().notNull(),
+    itchProjectUrl: text().notNull(),
     eventSlug: text().notNull().default("jakarta"),
     status: text({ enum: ["issued", "revoked"] }).notNull().default("issued"),
     issuedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
