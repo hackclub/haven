@@ -5,7 +5,7 @@ import { startEventSync } from "$lib/server/services/events";
 
 if (!building) startEventSync();
 
-const UNGUARDED_PREFIXES = ["/api/slack/", "/api/fillout/", "/api/airtable/"];
+const UNGUARDED_PREFIXES = ["/api/slack/", "/api/fillout", "/api/airtable/"];
 
 export const handle: Handle = ({ event, resolve }) => {
   const { request, url } = event;
