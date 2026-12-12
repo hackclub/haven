@@ -128,7 +128,7 @@
 
   .front h1 {
     position: absolute;
-    top: 43.5%;
+    top: 36.7%;
     left: 15%;
     width: 70%;
     margin: 0;
