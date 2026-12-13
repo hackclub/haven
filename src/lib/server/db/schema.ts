@@ -188,3 +188,31 @@ export const announcementClicksTable = pgTable(
     index().on(table.createdAt),
   ],
 );
+
+
+/**
+ * Jakarta participant certificates. Fillout is the source of submissions;
+ * submissionId makes webhook processing idempotent. Keep participant email
+ * encrypted at rest and never expose it from the public certificate route.
+ */
+export const certificatesTable = pgTable(
+  "certificates",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    submissionId: text().notNull(),
+    participantName: text().notNull(),
+    participantEmail: encryptedText().notNull(),
+    projectName: text().notNull(),
+    itchProjectUrl: text().notNull(),
+    eventSlug: text().notNull().default("jakarta"),
+    status: text({ enum: ["pending", "approved", "revoked"] }).notNull().default("pending"),
+    /** Set by an organizer when approving the submission in the database. */
+    issuedAt: timestamp({ withTimezone: true }),
+    emailSentAt: timestamp({ withTimezone: true }),
+  },
+  (table) => [
+    uniqueIndex().on(table.submissionId),
+    index().on(table.eventSlug),
+    index().on(table.status),
+  ],
+);
